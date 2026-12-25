@@ -1,0 +1,18 @@
+# Kredensial, secret, dan konfigurasi lokal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+service-account*.json
+
+# Dependensi dan build umum
+node_modules/
+__pycache__/
+*.pyc
+venv/
+.venv/
+dist/
+build/
+.DS_Store
