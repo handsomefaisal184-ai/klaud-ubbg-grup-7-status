@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f6fb; color: #18213b; }
+    header { background: #19145b; color: white; padding: 22px 8%; }
+    main { max-width: 900px; margin: 55px auto; padding: 0 22px; }
+    .card { background: white; padding: 36px; border-radius: 18px; box-shadow: 0 8px 28px #17204a18; }
+    .tag { display: inline-block; background: #fff0d9; color: #9a5700; padding: 8px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+    h1 { font-size: clamp(30px, 5vw, 48px); margin: 18px 0 12px; }
+    p { line-height: 1.7; color: #526078; }
+    .status { margin-top: 28px; padding: 18px; background: #eef8f1; border-left: 4px solid #239653; border-radius: 8px; }
+    code { overflow-wrap: anywhere; }
+    footer { text-align: center; color: #738096; padding: 25px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header><strong>UBBG · CLOUD COMPUTING · GROUP 7</strong></header>
+  <main>
+    <section class="card">
+      <span class="tag">AUTOMATIC CI/CD DEPLOYMENT</span>
+      <h1>Website Kelompok 7</h1>
+      <p>
+        Website ini di-deploy menggunakan Google Cloud Run. Setiap perubahan
+        yang di-push ke branch <b>main</b> pada GitHub akan memicu Cloud Build
+        untuk membangun container, menyimpan image di Artifact Registry,
+        lalu memperbarui layanan Cloud Run.
+      </p>
+      <div class="status">
+        <b>Deployment berhasil berjalan</b><br>
+        Environment: {{ environment }}<br>
+        Commit yang sedang berjalan: <code>{{ commit_sha }}</code>
+      </div>
+      <p>Uji endpoint kesehatan: <code>/health</code></p>
+    </section>
+  </main>
+  <footer>Final Project Cloud Computing · Universitas Bina Bangsa Getsempena</footer>
+</body>
+</html>
